@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["vite/client"],
+    "outDir": "out/types-web"
+  },
+  "include": ["src/renderer/**/*.ts", "src/shared/**/*.ts", "src/env.d.ts"]
+}

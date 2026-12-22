@@ -1,0 +1,351 @@
+:root {
+  color-scheme: light;
+  --fond: #f4f7fb;
+  --surface: #ffffff;
+  --texte: #0f172a;
+  --texte-doux: #475569;
+  --bordure: #cbd5e1;
+  --primaire: #1d4ed8;
+  --primaire-fonce: #1e40af;
+  --accent: #eff6ff;
+  --danger: #b91c1c;
+  --rayon: 16px;
+  font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+  font-size: 15px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--fond);
+  color: var(--texte);
+  overflow: hidden;
+}
+
+.application {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px 28px 28px;
+  gap: 12px;
+}
+
+.en-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.en-tete-gauche {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 650;
+}
+
+h1 {
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+.bouton {
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--texte);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 9px 16px;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.bouton:hover {
+  background: var(--accent);
+}
+
+.bouton:focus-visible,
+.tuile:focus-visible,
+.champ:focus-visible {
+  outline: 3px solid var(--primaire);
+  outline-offset: 2px;
+}
+
+.bouton-primaire {
+  background: var(--primaire);
+  border-color: var(--primaire);
+  color: #ffffff;
+  min-width: 44px;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.bouton-primaire:hover {
+  background: var(--primaire-fonce);
+}
+
+.bouton-danger {
+  color: var(--danger);
+}
+
+.message {
+  margin: 0;
+  min-height: 1.25rem;
+  color: var(--texte-doux);
+  font-size: 0.92rem;
+}
+
+.message.erreur {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.contenu {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.etat-vide {
+  border: 1px dashed var(--bordure);
+  border-radius: var(--rayon);
+  color: var(--texte-doux);
+  padding: 40px 24px;
+  text-align: center;
+  background: var(--surface);
+}
+
+.liste-categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.ligne-categorie {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+
+.categorie {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  min-height: 76px;
+  text-align: left;
+  font-size: 1.05rem;
+}
+
+.categorie-supprimer {
+  padding: 9px 12px;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.categorie-badge,
+.categorie-image {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  flex: 0 0 auto;
+}
+
+.categorie-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: var(--primaire-fonce);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.categorie-image {
+  object-fit: cover;
+  background: #e2e8f0;
+}
+
+.grille {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.grille[data-colonnes="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grille[data-colonnes="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grille[data-colonnes="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grille[data-colonnes="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.grille[data-colonnes="6"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+.tuile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  border: 2px solid transparent;
+  border-radius: var(--rayon);
+  background: var(--surface);
+  color: var(--texte);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.tuile:hover {
+  border-color: var(--bordure);
+}
+
+.tuile.lecture {
+  border-color: var(--primaire);
+  background: var(--accent);
+}
+
+.tuile.manquante {
+  opacity: 0.7;
+}
+
+.vignette {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #e2e8f0;
+}
+
+.vignette-indisponible {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  background: #e2e8f0;
+  color: var(--texte-doux);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+}
+
+.legende {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-height: 2.6em;
+  font-size: 0.9rem;
+  color: var(--texte-doux);
+}
+
+.legende.vide {
+  visibility: hidden;
+}
+
+/* La modale sert de menu contextuel et de formulaire, sans style en ligne (CSP stricte). */
+.modale {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modale[hidden] {
+  display: none;
+}
+
+.modale-panneau {
+  width: min(460px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.25);
+}
+
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modale-erreur {
+  margin: 0;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.apercu {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 14px;
+  background: #e2e8f0;
+}
+
+.apercu-categorie {
+  max-width: 180px;
+  aspect-ratio: 1;
+}
+
+.champ {
+  width: 100%;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--texte);
+  background: var(--surface);
+}
+
+.champ:focus {
+  border-color: var(--primaire);
+}
+
+.indice {
+  margin: 0;
+  color: var(--texte-doux);
+  font-size: 0.85rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.actions.empilees {
+  flex-direction: column;
+  align-items: stretch;
+}

@@ -1,0 +1,57 @@
+appId: com.clicksound.app
+productName: ClickSound
+copyright: Copyright © 2026 ClickSound
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - out/**
+  - package.json
+  - node_modules/**
+  # Le paquet ne cible que Windows x64 : on écarte tous les binaires natifs inutiles.
+  - '!node_modules/@img/sharp-darwin-*/**'
+  - '!node_modules/@img/sharp-libvips-darwin-*/**'
+  - '!node_modules/@img/sharp-linux*/**'
+  - '!node_modules/@img/sharp-libvips-linux*/**'
+  - '!node_modules/@img/sharp-freebsd-*/**'
+  - '!node_modules/@img/sharp-webcontainers-*/**'
+  - '!node_modules/@img/sharp-win32-arm64/**'
+  - '!node_modules/@img/sharp-win32-ia32/**'
+  - '!node_modules/@img/sharp-libvips-win32-*/**'
+
+extraResources:
+  - from: build/icon.ico
+    to: icon.ico
+
+asar: true
+# sharp charge un .node : toutes les dépendances runtime sont dépaquetées hors de l'asar.
+asarUnpack:
+  - node_modules/**
+
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  # Installation « un clic » strictement par utilisateur : aucun droit administrateur.
+  oneClick: true
+  perMachine: false
+  deleteAppDataOnUninstall: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  runAfterFinish: true
+  artifactName: ClickSound-${version}-Setup-${arch}.${ext}
+
+portable:
+  artifactName: ClickSound-${version}-Portable-${arch}.${ext}
+
+# Aucun serveur de mise à jour : la mise à jour est manuelle.
+publish: null

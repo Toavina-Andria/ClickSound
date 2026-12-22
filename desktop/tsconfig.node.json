@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "composite": false,
+    "types": ["node", "jest"],
+    "outDir": "out/types-node"
+  },
+  "include": [
+    "electron.vite.config.ts",
+    "src/main/**/*.ts",
+    "src/preload/**/*.ts",
+    "src/shared/**/*.ts",
+    "src/test-support/**/*.ts",
+    "tests/**/*.ts",
+    "scripts/**/*.ts",
+    "src/env.d.ts",
+    "jest.d.ts"
+  ]
+}

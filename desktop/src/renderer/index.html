@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>ClickSound</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="application">
+      <header class="en-tete">
+        <div class="en-tete-gauche">
+          <button id="retour" class="bouton bouton-secondaire" type="button" hidden>
+            ‹ Retour
+          </button>
+          <h1 id="titre">ClickSound</h1>
+        </div>
+        <button id="action" class="bouton bouton-primaire" type="button" aria-label="Ajouter">+</button>
+      </header>
+
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+
+      <main id="contenu" class="contenu" tabindex="-1"></main>
+    </div>
+
+    <div id="modale" class="modale" hidden role="dialog" aria-modal="true" aria-labelledby="modale-titre">
+      <div class="modale-panneau">
+        <h2 id="modale-titre"></h2>
+        <div id="modale-corps"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

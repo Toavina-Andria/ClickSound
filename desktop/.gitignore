@@ -1,0 +1,15 @@
+# Dépendances et sorties locales au projet Windows
+node_modules/
+out/
+release/
+build/native/
+.wine/
+*.log
+*.pfx
+*.p12
+*.key
+*.cer
+*.crt
+*.tsbuildinfo
+
+.debug-win/
